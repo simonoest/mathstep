@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="de-CH">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <link rel="manifest" href="manifest.webmanifest">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <link rel="apple-touch-icon" href="icon.png">
+    <title>MathStep</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <main class="app">
+        <header>
+            <h1>MathStep</h1>
+            <p>Lernphase 1 von 5 – Mathematische Grundlagen</p>
+        </header>
+        <section id="home">
+            <h2>Dein Wochenziel</h2>
+            <p id="week"></p><button id="session">Training starten · ca. 15 Minuten</button><button
+                id="practice">Individuell üben</button><button id="memory-open">Gedächtnistraining</button><button
+                id="review">Wiederholen</button>
+            <p id="review-count"></p>
+        </section>
+        <section id="choose" hidden>
+            <h2>Lernmodule</h2>
+            <nav id="modules"></nav>
+        </section>
+        <section id="progress-page" hidden>
+            <h2>Lernfortschritt</h2>
+            <div id="overview"></div>
+            <h2>Trainingshistorie</h2>
+            <div id="history"></div><button id="reset">Lernfortschritt zurücksetzen</button>
+        </section>
+        <section id="plan-page" hidden>
+            <h2>Dein Lernplan · 30 Monate</h2>
+            <div id="plan"></div>
+        </section>
+        <section id="training-head" hidden>
+            <p id="stage-label"></p><button id="pause">Pausieren</button>
+        </section>
+        <section id="work" hidden>
+            <section class="stats">
+                <article>Richtig gelöst<h2 id="score"></h2><small id="independent"></small><progress id="bar"
+                        max="100"></progress></article>
+                <article>Schwierigkeit<h2 id="level"></h2><small id="topic"></small></article>
+            </section>
+            <section id="math" class="card">
+                <p id="theory"></p>
+                <h2 id="question"></h2>
+                <div id="written" hidden></div><input id="answer" inputmode="text" autocomplete="off"
+                    aria-label="Antwort" placeholder="Deine Antwort"><button id="check">Antwort prüfen</button>
+                <p id="feedback" aria-live="polite"></p>
+                <div id="hint" hidden></div>
+                <div class="actions"><button id="help">Rechenhilfe</button><button id="next">Nächste Aufgabe</button>
+                </div>
+                <p id="notice" aria-live="polite"></p>
+            </section>
+            <section id="memory" class="card" hidden>
+                <h2>Gedächtnistraining</h2>
+                <p id="memory-info"></p>
+                <h2 id="sequence"></h2><input id="recall" inputmode="numeric" aria-label="Zahlenfolge" hidden><button
+                    id="memory-action"></button>
+                <p id="memory-feedback" aria-live="polite"></p><button id="memory-close">Zurück zur Mathematik</button>
+            </section>
+        </section>
+        <nav id="bottom"><button id="home-nav">Start</button><button id="practice-nav">Üben</button><button
+                id="progress-nav">Fortschritt</button><button id="plan-nav">Lernplan</button></nav>
+        <footer>MathStep | Version 0.4.3</footer>
+    </main>
+    <script src="curriculum.js"></script>
+    <script src="learning.js"></script>
+    <script src="app.js"></script>
+    <script src="memory.js"></script>
+    <script src="plan.js"></script>
+    <script src="session.js"></script>
+    <script>if ("serviceWorker" in navigator && window.isSecureContext) navigator.serviceWorker.register("sw.js").catch(console.error);</script>
+</body>
+
+</html>
